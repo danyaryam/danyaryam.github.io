@@ -57,8 +57,7 @@ const revealObserver = new IntersectionObserver(
 
 revealItems.forEach((item) => revealObserver.observe(item));
 
-function openProjectPreview(media, isInteractive = false) {
-    const image = media.querySelector(".project-preview");
+function openProjectPreview(image, isInteractive = false) {
     projectLightboxImage.src = image.currentSrc || image.src;
     projectLightboxImage.alt = image.alt;
     projectLightbox.classList.add("is-visible");
@@ -71,27 +70,31 @@ function closeProjectPreview() {
     projectLightbox.setAttribute("aria-hidden", "true");
 }
 
-projectMediaItems.forEach((media) => {
-    const image = media.querySelector(".project-preview");
-    media.tabIndex = 0;
-    media.setAttribute("role", "button");
-    media.setAttribute("aria-label", `Perbesar ${image.alt}`);
+function bindPreview(trigger, image) {
+    trigger.tabIndex = 0;
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("aria-label", `Perbesar ${image.alt}`);
 
-    media.addEventListener("mouseenter", () => {
-        if (supportsHover.matches) openProjectPreview(media);
+    trigger.addEventListener("mouseenter", () => {
+        if (supportsHover.matches) openProjectPreview(image);
     });
 
-    media.addEventListener("mouseleave", () => {
+    trigger.addEventListener("mouseleave", () => {
         if (supportsHover.matches) closeProjectPreview();
     });
 
-    media.addEventListener("focus", () => openProjectPreview(media));
-    media.addEventListener("blur", closeProjectPreview);
+    trigger.addEventListener("focus", () => openProjectPreview(image));
+    trigger.addEventListener("blur", closeProjectPreview);
 
-    media.addEventListener("click", () => {
-        if (!supportsHover.matches) openProjectPreview(media, true);
+    trigger.addEventListener("click", () => {
+        if (!supportsHover.matches) openProjectPreview(image, true);
     });
-});
+}
+
+projectMediaItems.forEach((media) => bindPreview(media, media.querySelector(".project-preview")));
+document
+    .querySelectorAll(".certificate-preview[src]:not([src=''])")
+    .forEach((image) => bindPreview(image, image));
 
 projectLightboxClose.addEventListener("click", closeProjectPreview);
 projectLightbox.addEventListener("click", (event) => {
