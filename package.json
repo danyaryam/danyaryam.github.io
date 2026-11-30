@@ -1,0 +1,42 @@
+{
+  "name": "danyaryam.github.io",
+  "version": "1.0.0",
+  "description": "Website portofolio pribadi untuk menampilkan profil, pengalaman, keahlian, proyek, dan sertifikasi sebagai Frontend Engineer, Full-Stack Developer, dan AI Engineer.",
+  "main": "script.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danyaryam/danyaryam.github.io.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/danyaryam/danyaryam.github.io/issues"
+  },
+  "homepage": "https://github.com/danyaryam/danyaryam.github.io#readme",
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.460.0",
+    "next": "^16.4.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "puppeteer-core": "^25.19.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "7.0.2"
+  }
+}
